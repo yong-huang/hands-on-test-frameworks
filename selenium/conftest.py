@@ -5,6 +5,7 @@
 """
 import os
 import subprocess
+import time
 import urllib.request
 
 import pytest
@@ -30,7 +31,26 @@ def make_driver(name: str = "chrome", headless: bool | None = None):
             opts.add_argument("-headless")
         return webdriver.Firefox(options=opts)
     if name == "safari":
-        return webdriver.Safari()  # Safari 无无头模式，恒有头
+        import subprocess
+        # Safari 会话握手要求前台 + 允许远程自动化；非前台/状态异常时握手超时
+        subprocess.run(["osascript", "-e", 'tell application "Safari" to activate'], capture_output=True)
+        time.sleep(1)
+        last_err = None
+        for _attempt in range(2):  # 两次尝试：第一次常被焦点抢占，激活后重试可过
+            try:
+                return webdriver.Safari()
+            except Exception as e:  # noqa: BLE001
+                last_err = str(e)
+                if "timed out while connecting to a Safari instance" not in last_err:
+                    raise
+                subprocess.run(["osascript", "-e", 'tell application "Safari" to activate'], capture_output=True)
+                time.sleep(2)
+        raise AssertionError(
+            "Safari 会话创建超时（自动化握手未完成）。排查顺序：\n"
+            "  1) sudo safaridriver --enable   # 一次性授权（需密码，由本人执行）\n"
+            "  2) Safari 菜单 开发 → 允许远程自动化 勾选\n"
+            "  3) 强杀过 Safari（pkill -9）会让配对状态失效——先 osascript quit 再重开\n"
+            f"  底层报错：{last_err[:120]}")
     raise ValueError(f"未知浏览器: {name}")
 
 

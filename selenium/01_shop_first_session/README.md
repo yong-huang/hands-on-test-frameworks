@@ -51,3 +51,10 @@ bash ../shop/shop.sh clean            # 显式停靶场（公共设施，clean �
 - **Q：为什么靶场是"带病"的？** 每个病对应后面一个项目的教学点（等待/iframe/alert/懒加载），答案在 SECRET_DEFS.md
 - **Q：Safari 窗口会弹出来吗？** 会——Safari 不支持无头，跑它时屏幕上会闪窗口，属正常
 - **坑：geckodriver 自动下载失败**（GitHub 不通）：`curl -sfL` 从 npmmirror 装 0.37.1，注意 0.37 起文件名是 `macos-aarch64`
+- **坑：Chrome 自动升级后首会话永久挂起**——Chrome 156→158 触发 Selenium Manager 联网下载新
+  chromedriver，本机到 GitHub 不通时 `webdriver.Chrome()` 无超时挂死。解法：从 npmmirror 的
+  chrome-for-testing 二进制装匹配主版本的 chromedriver 进 PATH（158.0.8127.107 实测可用）
+- **坑：Safari 会话握手超时**（`timed out while connecting to a Safari instance`）——
+  Safari 必须前台 + 允许远程自动化；强杀过 Safari（pkill -9）会让配对状态失效。
+  修复：`sudo safaridriver --enable`（一次性，需本人密码）+ Safari 开发菜单勾选允许；
+  conftest 已内置激活重试与可行动报错
