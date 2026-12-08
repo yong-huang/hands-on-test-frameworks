@@ -14,6 +14,9 @@ def test_full_form_roundtrip(shop_url, driver, tmp_path):
     # ① 文本：中文 + 特殊字符
     driver.find_element(By.ID, "customer").send_keys("李雷 ⚡<testing>")
 
+    # ①b 收货地址（textarea；项目 11 起必填——不填提交会被客户端拦截）
+    driver.find_element(By.ID, "address").send_keys("北京市海淀区中关村大街 1 号 3 层 301")
+
     # ② 下拉（单选）
     Select(driver.find_element(By.ID, "channel")).select_by_value("web")
 
@@ -54,6 +57,7 @@ def test_full_form_roundtrip(shop_url, driver, tmp_path):
     received = json.loads(echo_el.text)
 
     assert received["customer"] == "李雷 ⚡<testing>"
+    assert received["address"] == "北京市海淀区中关村大街 1 号 3 层 301"
     assert received["channel"] == "web"
     assert received["tags"] == ["rush", "insure"]
     assert received["gift"] is True
