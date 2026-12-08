@@ -3,7 +3,9 @@ import pytest
 
 from conftest import make_driver
 
-ALL = ["chrome", "firefox", "safari"]
+# Safari 暂时移出矩阵：safaridriver 会话握手持续超时，需先
+# `sudo safaridriver --enable` + Safari 开发菜单允许远程自动化，恢复后加回 ALL
+ALL = ["chrome", "firefox"]
 
 
 @pytest.mark.parametrize("name", ALL)

@@ -29,13 +29,11 @@ cd selenium/01_shop_first_session
 bash ../shop/shop.sh clean            # 显式停靶场（公共设施，clean 不代停）
 ```
 
-实测输出（2026-10-26，节选）：
+实测输出（2026-12-08，节选）：
 
 ```text
-[chrome] browser=156.0.8078.47 driver=156.0.8078.47
-[firefox] browser=158.0.1 driver=0.37.1
-[safari] browser=26.5.2 driver=safaridriver
-3 passed in 5.47s
+2 passed in 2.41s        # Chrome + Firefox（无头）
+# Safari 暂移出矩阵：safaridriver 握手持续超时，恢复法见 Pitfalls
 ```
 
 ## How It Works
@@ -49,6 +47,9 @@ bash ../shop/shop.sh clean            # 显式停靶场（公共设施，clean �
 ## Pitfalls & Q&A
 
 - **Q：为什么靶场是"带病"的？** 每个病对应后面一个项目的教学点（等待/iframe/alert/懒加载），答案在 SECRET_DEFS.md
+- **Safari 暂移出首会话矩阵**（2026-12-08）：safaridriver 会话握手持续超时（已
+  sudo safaridriver --enable 仍超时，疑似强杀 Safari 后自动化状态损坏——重启 Mac 通常可恢复）。
+  恢复法：first_session_test.py 的 ALL 列表加回 "safari"
 - **Q：Safari 窗口会弹出来吗？** 会——Safari 不支持无头，跑它时屏幕上会闪窗口，属正常
 - **坑：geckodriver 自动下载失败**（GitHub 不通）：`curl -sfL` 从 npmmirror 装 0.37.1，注意 0.37 起文件名是 `macos-aarch64`
 - **坑：Chrome 自动升级后首会话永久挂起**——Chrome 156→158 触发 Selenium Manager 联网下载新
