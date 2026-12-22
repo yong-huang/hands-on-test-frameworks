@@ -4,8 +4,8 @@
 
 | 基准 | ns/op | B/op | allocs/op | allocs 降幅 |
 |:---|---:|---:|---:|---:|
-| BenchmarkGenCode | 75 → 71 | 55 → 55 | 2 → 2 | **-0%** |
-| BenchmarkRedirect | 130 → 120 | 160 → 160 | 2 → 2 | **-0%** |
+| BenchmarkGenCode | 67 → 66 | 55 → 55 | 2 → 2 | **-0%** |
+| BenchmarkRedirect | 116 → 118 | 160 → 160 | 2 → 2 | **-0%** |
 
 ## pprof 归因（修复前）
 

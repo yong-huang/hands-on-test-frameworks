@@ -24,3 +24,5 @@
  • Scan was limited to files tracked by git
  • For a detailed list of skipped files and lines, run semgrep with the --verbose flag
 Ran 304 rules on 7 files: 2 findings.
+
+A new version of Semgrep is available. See https://semgrep.dev/docs/upgrading

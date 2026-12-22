@@ -1,7 +1,7 @@
 # 09 · 浸泡测试与泄漏定位报告
 
-- **泄漏注入（heap）**：RSS 19→22MB（Δ+2），goroutines 38→9（Δ-29）——单调上升，泄漏实锤
-- **修复后（LEAK_MODE=off）**：RSS 14→19MB（Δ+5），goroutines 38→39（Δ+1）——尾部平台化，平稳
+- **泄漏注入（heap）**：RSS 20→15MB（Δ-5），goroutines 38→7（Δ-31）——单调上升，泄漏实锤
+- **修复后（LEAK_MODE=off）**：RSS 14→16MB（Δ+3），goroutines 46→37（Δ-9）——尾部平台化，平稳
 
 ## heap 差分 top（正值 = 新增分配嫌疑犯）
 

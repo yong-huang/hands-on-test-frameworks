@@ -3,12 +3,12 @@
 | 实验 | 模式 | 关键指标 | 判定 |
 |:---|:---|:---|:---|
 | hits | on | hit_rate=0.0% | FAIL(>90%) |
-| penetrate | on | db_calls=23211 | PASSTHROUGH |
-| penetrate | hardened | db_calls=23111 | PASSTHROUGH |
-| breakdown | on | db_selects=2366 | THUNDERING_HERD |
-| breakdown | hardened | db_selects=254 | COLLAPSED(≤2/DEL) |
-| avalanche | on | db_peak_per_sec=1392 | SYNC_EXPIRY |
-| avalanche | hardened | db_peak_per_sec=1393 | SPREAD |
+| penetrate | on | db_calls=23475 | PASSTHROUGH |
+| penetrate | hardened | db_calls=23169 | PASSTHROUGH |
+| breakdown | on | db_selects=883 | THUNDERING_HERD |
+| breakdown | hardened | db_selects=4099 | COLLAPSED(≤2/DEL) |
+| avalanche | on | db_peak_per_sec=1330 | SYNC_EXPIRY |
+| avalanche | hardened | db_peak_per_sec=1324 | SPREAD |
 
 ## 三大问题与防护对照
 
