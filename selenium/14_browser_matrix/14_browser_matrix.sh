@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 14_browser_matrix.sh — 项目 14：多浏览器兼容矩阵（Chrome/Firefox/Safari）
+# 14_browser_matrix.sh — 项目 14：多浏览器兼容矩阵（Chrome/Firefox；Safari 暂移出，见 README）
 set -euo pipefail
 cd "$(dirname "$0")"
 SERIES="$(cd .. && pwd)"
@@ -10,7 +10,7 @@ step() { echo; echo "=====> [$1] $2"; }
 do_apply() { step "apply" "拉起共享靶场（幂等）"; bash "$SERIES/shop/shop.sh" apply; }
 
 do_observe() {
-    step "observe" "冒烟 × 三浏览器矩阵（Safari 有头会弹窗）"
+    step "observe" "冒烟 × 浏览器矩阵（Chrome/Firefox 无头；Safari 暂移出，见 README）"
     cd "$SERIES"
     "$PY" -m pytest 14_browser_matrix -q -s
 }

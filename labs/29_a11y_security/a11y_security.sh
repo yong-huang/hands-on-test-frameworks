@@ -67,7 +67,9 @@ do_observe() {
         grep -E "FAIL-NEW|WARN-NEW|PASS:" "$ZAP_LOG" | tail -3 | sed 's/^/    /'
         echo ">>> 报告: docs/zap_report.html（浏览器打开可看全部告警明细）；完整日志 docs/zap_scan.log"
     else
-        echo "❌ ZAP 未产出扫描摘要（退出码 $ZAP_RC）——日志尾部：" >&2
+        # ${ZAP_RC} 必须带花括号：UTF-8 locale 下 bash 会把 $ZAP_RC） 的全角括号
+        # 并进参数名扫描 → 误报 unbound variable（2026-12-08 全量回归实测，C locale 无此问题）
+        echo "❌ ZAP 未产出扫描摘要（退出码 ${ZAP_RC}）——日志尾部：" >&2
         tail -15 "$ZAP_LOG" >&2
         exit 1
     fi

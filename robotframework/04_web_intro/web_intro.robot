@@ -12,7 +12,9 @@ ${BASE_URL}       http://127.0.0.1:8952
     Input Text    id:customer    李雷
     Select From List By Value    id:product    无线鼠标
     Click Button    id:submit-btn
-    Wait Until Page Contains    订单号    timeout=10s
+    # 不能用 Wait Until Page Contains 订单号：XPath contains(.,…) 会命中 <script> 源码里的
+    # 字面量（秒过假等待），fetch 未返回就断言 → order-id 还是空（2026-12-21 实测翻车）
+    Wait Until Element Contains    id:order-id    ROB-    timeout=10s
     Element Should Contain    id:order-id    ROB-
     [Teardown]    Close Browser
 

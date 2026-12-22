@@ -2,6 +2,8 @@
 
 > 口径：macOS Apple Silicon / Chrome 156 / Firefox 158 / Safari 26.5 / Selenium 4.48。
 > 只收本仓库实测确认的条目，未测的不编。
+> 注：2026-12-21 起 Safari 暂移出默认矩阵（safaridriver 握手超时，见 README）——
+> 表中 Safari 列为此前的实测记录，恢复矩阵后可直接对照复验。
 
 | # | 现象 | Chrome | Firefox | Safari | 应对 |
 |:--|:---|:---|:---|:---|:---|

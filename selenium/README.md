@@ -12,7 +12,9 @@
 
 ## 🚀 快速开始
 
-前置条件：仓库 venv（selenium 4.48 ✅）/ Chrome ✅ / Safari+safaridriver ✅ / Firefox 158 + geckodriver 0.37.1 ✅。
+前置条件：仓库 venv（selenium 4.48 ✅）/ Chrome ✅ / Firefox 158 + geckodriver 0.37.1 ✅；
+Safari+safaridriver ⚠️（会话握手持续超时，01/14 的 Safari 已暂移出矩阵，恢复法见各自实验 README；
+conftest 仍支持 `SELENIUM_BROWSER=safari`）。
 
 项目 12/18 另需 Java 17 + Maven（✅）。Firefox/geckodriver 的国内镜像装法见 docs/selenium.md 项目 1。
 
@@ -65,6 +67,7 @@ bash ../shop/shop.sh clean        # 显式停靶场归零
 - 03：sleep 版用例**设计为必挂**（0/3、0/3），这是数据不是事故
 - 09：`1 failed` 是注入的取证素材；证据核验脚本把关「恰好 1 组、通过零附件」
 - 14：Safari 原生 click 在非前台不产生事件（JS click 兜底）；safaridriver 单会话配对，僵尸会话需 pkill
+  （2026-12-08 起 Safari 暂移出矩阵，恢复法见 14 的 README；矩阵暂以 Chrome+Firefox 4 用例覆盖）
 - 16：`1 passed` 的前置是 hunt 子流程的 20+10 轮重跑；猎物池由子进程驱动，外层不收集
 
 ## 🔧 环境要求

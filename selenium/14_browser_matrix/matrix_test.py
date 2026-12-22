@@ -8,7 +8,10 @@ from selenium.webdriver.support.ui import WebDriverWait
 
 from conftest import make_driver
 
-BROWSERS = ["chrome", "firefox", "safari"]
+# Safari 暂注释：safaridriver 会话握手持续超时（恢复法见本目录 README 与 01 号实验），
+# 恢复后加回：BROWSERS = ["chrome", "firefox", "safari"]
+# BROWSERS = ["chrome", "firefox", "safari"]
+BROWSERS = ["chrome", "firefox"]
 
 
 @pytest.fixture(params=BROWSERS)

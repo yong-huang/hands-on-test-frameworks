@@ -56,6 +56,8 @@ def test_js_set_value_event_trap(shop_url, driver):
 
     driver.get(shop_url + "/form.html")
     driver.find_element(By.ID, "customer").send_keys("事件陷阱实验员")
+    # 靶场演进：地址为客户端必填（空地址提交被拦、echo 不出）——与 04/11/14 的适配一致补填
+    driver.find_element(By.ID, "address").send_keys("北京市海淀区中关村大街 1 号 3 层 301")
 
     # ① JS 直改 value（不派发事件）
     driver.execute_script(

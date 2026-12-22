@@ -11,6 +11,8 @@ do_apply() { step "apply" "拉起 Robot 靶场（幂等）"; bash "$SERIES/shop/
 
 do_observe() {
     step "observe" "① openpyxl 由 CSV 预制 xlsx 输入（10 行订单）"
+    # reports/ 必须先建：clean 后首跑这里就要写 xlsx（2026-12-21 实测 FileNotFoundError）
+    mkdir -p reports
     "$PY" - <<'PYEOF'
 import openpyxl
 wb = openpyxl.Workbook()
@@ -23,7 +25,6 @@ print("    xlsx 输入已预制")
 PYEOF
     step "observe" "② 读 xlsx → 逐行下单（2 非法不中断）→ 结果写回 xlsx"
     # OUTPUT_DIR 与 reports 对齐，robot 里的 ${XLSX_IN} 指向预制文件
-    mkdir -p reports
     "$PY" -m robot --outputdir reports rpa_excel.robot
 }
 

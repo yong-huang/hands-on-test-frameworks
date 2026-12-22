@@ -13,7 +13,7 @@ do_apply() {
 }
 
 do_observe() {
-    step "observe" "三浏览器首会话（Chrome/Firefox 无头，Safari 有头）"
+    step "observe" "多浏览器首会话（Chrome/Firefox 无头；Safari 暂移出，见 README）"
     cd "$SERIES"
     "$PY" -m pytest 01_shop_first_session -q -s
     step "observe" "靶场陷阱自检：四个陷阱在源码中逐一指认"

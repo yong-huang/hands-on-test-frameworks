@@ -34,7 +34,8 @@ ${BASE_URL}       http://127.0.0.1:8952
     Choose File    id:voucher    ${voucher}
 
     Click Button    id:submit-btn
-    Wait Until Page Contains    订单号    timeout=10s
+    # 同 04：Page Contains 会命中 script 源码字面量（假等待），改等元素本身
+    Wait Until Element Contains    id:order-id    ROB-    timeout=10s
     Wait Until Element Is Visible    id:summary    timeout=10s
     Element Should Contain    id:summary    rush+insure
     Element Should Contain    id:summary    贺卡=true

@@ -70,9 +70,11 @@ cd mocking/01_declarative_mock && ./declarative_mock.sh all # mocking/ 首个实
 - robotframework：负向 422/409 按预期绿、注入失败截图留证、RPA 非法行记表不中断——红是验收的一部分
 - architect：labs 的故意失败用例被审计声明豁免、植入 flaky/劣化 canary/植入 CVE 的抓红即验收
 
-两个跨线注意点：
+跨线注意点：
 
 - labs 23 的 Safari 需手动 `sudo safaridriver --enable`（脚本只探测不代执行）
+- selenium/01 与 14 的 Safari 暂移出矩阵（2026-12-08：safaridriver 会话握手持续超时，暂以 Chrome+Firefox
+  覆盖，恢复法见各自实验 README——恢复后把 `"safari"` 加回 `ALL`/`BROWSERS` 即可；conftest 仍支持 `SELENIUM_BROWSER=safari`）
 - playwright/18 与 cucumber/13 的 act 校验依赖代理与本地镜像（踩坑链见 playwright/18 的 README）
 
 ## 🔧 环境要求

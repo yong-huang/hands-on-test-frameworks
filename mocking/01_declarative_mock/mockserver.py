@@ -180,12 +180,19 @@ class MockHandler(BaseHTTPRequestHandler):
         self._handle("DELETE")
 
 
+class MockServer(ThreadingHTTPServer):
+    # 默认 request_queue_size=5：50 线程并发建连时 accept 积压溢出，
+    # macOS 直接对溢出连接回 RST（2026-12-21 并发步骤实测 Connection reset by peer）
+    request_queue_size = 128
+    daemon_threads = True
+
+
 def main():
     port = int(sys.argv[sys.argv.index("--port") + 1]) if "--port" in sys.argv else 9100
     stub_dir = sys.argv[sys.argv.index("--stubs") + 1] if "--stubs" in sys.argv else "stubs"
     MockHandler.stubs = load_stubs(stub_dir)
     print(f"声明式 mock 已加载 {len(MockHandler.stubs)} 条规则，监听 :{port}", flush=True)
-    ThreadingHTTPServer(("0.0.0.0", port), MockHandler).serve_forever()
+    MockServer(("0.0.0.0", port), MockHandler).serve_forever()
 
 
 if __name__ == "__main__":

@@ -37,5 +37,10 @@ cd robotframework/04_web_intro
 
 - **坑：跨系列复制用例时的"惯性前缀"**——selenium 线订单号是 ORD-、本靶场是 ROB-，
   断言前缀错了报错信息里直接给实际文本（实测 `its text was '订单号 ROB-dc9e8adf'`）
+- **坑：`Wait Until Page Contains` 等「页面会回显的词」是假等待**——其实现是
+  XPath `//*[contains(., '订单号')]`，而 `<script>` 元素的字符串值含 JS 源码，
+  页面一加载就命中字面量 → 等待秒过 → fetch 未返回就断言，`order-id` 还是空
+  （2026-12-21 全量回归实测翻车，05/12 同款三处一并修）。等元素本身用
+  `Wait Until Element Contains    id:order-id    ROB-`；等不在源码里的动态值（如唯一订单号）才可用 Page Contains（见 10）
 - **Q：为什么不用 `Sleep 2s` 等慢元素？** 见 docs/selenium.md 项目 03 的数据：
   sleep 是赌时序，Wait Until 是等条件
